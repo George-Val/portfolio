@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 const inter = Inter({ subsets: ["latin", "greek"] });
 
 export const metadata: Metadata = {
-  title: "George Valotis | Portfolio",
+  title: "Protoporos",
   description: "Portfolio με sites που έχω σχεδιάσει και φτιάξει.",
 };
 

@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <main className="mx-auto max-w-5xl p-8">
       <section className="py-16">
-        <h1 className="text-4xl font-bold sm:text-5xl">Γεια, είμαι ο Γιώργος</h1>
+        <h1 className="text-4xl font-bold sm:text-5xl">Καλώς ήρθατε στο Protoporos</h1>
         <p className="mt-4 max-w-xl text-lg opacity-80">
           Σχεδιάζω και φτιάχνω sites με WordPress και Next.js. Δες μερικά από τα projects μου.
         </p>
