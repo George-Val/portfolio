@@ -3,22 +3,29 @@ export default function AboutPage() {
     <main className="mx-auto max-w-3xl p-8">
       <h1 className="mb-6 text-3xl font-bold">About</h1>
 
-      <div className="space-y-4 text-lg leading-relaxed opacity-90">
+      <div className="space-y-5 max-w-[65ch] text-lg leading-relaxed opacity-90">
         <p>
-          Καλώς ήρθες στο Protoporos! Σε αυτό το site θα δεις ιστοσελίδες σχεδιασμένες 
-          και κατασκευασμένες με WordPress, Elementor και CSS, από την ιδέα και τη διάταξη μέχρι το τελικό αποτέλεσμα.
+          Καλώς ήρθες στο <strong className="font-semibold opacity-100">Protoporos</strong> — το προσωπικό μου portfolio, όπου ανεβάζω σταδιακά όσα φτιάχνω καθώς μαθαίνω και εξελίσσομαι.
         </p>
 
-        <p>
-          Αξιοποιεί επίσης το React (Next.js). Αυτό το portfolio είναι φτιαγμένο με αυτό 
-          και το χρησιμοποιεί για να δημιουργεί πιο προσαρμοσμένες και ευέλικτες σελίδες.
-        </p>
+        <ul className="space-y-2.5 pl-5 list-disc marker:text-[var(--accent)]">
+          <li>
+            <strong className="font-semibold opacity-100">Web & layout:</strong>{" "}
+            Ιστοσελίδες με{" "}
+            <strong className="font-medium opacity-100">WordPress, Elementor και CSS</strong>, από τη διάταξη μέχρι το τελικό χτίσιμο.
+          </li>
+          <li>
+            <strong className="font-semibold opacity-100">Custom & apps:</strong>{" "}
+            <strong className="font-medium opacity-100">React / Next.js</strong> (όπως και το ίδιο το site) για πιο ευέλικτες σελίδες και εφαρμογές.
+          </li>
+        </ul>
 
         <p>
-          Εδώ θα ανεβάζω σταδιακά όλα τα projects μου, από ιστοσελίδες μέχρι
-          εφαρμογές, όσο προχωράω και μαθαίνω νέα πράγματα. Αν θες να δεις τι
-          έχω φτιάξει μέχρι τώρα, πέρασε από τα{" "}
-          <a href="/projects" className="text-[var(--accent)] hover:underline">
+          Ρίξε μια ματιά στη δουλειά μου στα {" "}
+          <a
+            href="/projects"
+            className="text-[var(--accent)] hover:underline underline-offset-4"
+          >
             projects
           </a>
           .
