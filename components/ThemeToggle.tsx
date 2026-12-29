@@ -5,13 +5,20 @@ import { useEffect, useState } from "react";
 export default function ThemeToggle() {
   const [isLight, setIsLight] = useState(false);
 
-  // Διαβάζει την επιλογή του χρήστη όταν φορτώσει η σελίδα
+  // Συγχρονίζεται με το θέμα που διάλεξε το script (επιλογή χρήστη ή σύστημα)
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light") {
-      document.documentElement.classList.add("light");
-      setIsLight(true);
-    }
+    const root = document.documentElement;
+    setIsLight(root.classList.contains("light"));
+
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (localStorage.getItem("theme")) return; // έχει ήδη επιλέξει ο χρήστης
+      root.classList.toggle("light", e.matches);
+      setIsLight(e.matches);
+    };
+
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
   }, []);
 
   const toggleTheme = () => {

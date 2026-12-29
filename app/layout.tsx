@@ -11,13 +11,28 @@ export const metadata: Metadata = {
   description: "Portfolio με το περιεχόμενο που έχω σχεδιάσει και φτιάξει.",
 };
 
+const themeScript = `
+(function () {
+  try {
+    var saved = localStorage.getItem("theme");
+    var systemLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+    if (saved === "light" || (saved !== "dark" && systemLight)) {
+      document.documentElement.classList.add("light");
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="el">
+    <html lang="el" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${inter.className} antialiased flex min-h-screen flex-col`}
       >
