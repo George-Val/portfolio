@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
+import NavLink from "@/components/NavLink";
+import MobileMenu from "@/components/MobileMenu";
 
 export default function Navbar() {
   return (
-    <nav className="border-b border-neutral-500/30">
+    <nav className="relative z-50 border-b border-neutral-500/30">
       <div className="mx-auto flex max-w-5xl items-center justify-between p-4">
         <Link href="/" aria-label="Protoporos - αρχική" className="shrink-0">
           <Image
@@ -27,19 +29,12 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-2 text-sm">
-          <Link
-            href="/projects"
-            className="rounded-lg px-3 py-2 transition-colors hover:bg-foreground/10 hover:text-accent"
-          >
-            Projects
-          </Link>
-          <Link
-            href="/about"
-            className="rounded-lg px-3 py-2 transition-colors hover:bg-foreground/10 hover:text-accent"
-          >
-            About
-          </Link>
+          <div className="hidden items-center gap-2 sm:flex">
+            <NavLink href="/projects">Projects</NavLink>
+            <NavLink href="/about">About</NavLink>
+          </div>
           <ThemeToggle />
+          <MobileMenu />
         </div>
       </div>
     </nav>
